@@ -24,7 +24,7 @@ export interface CorporateAction {
 }
 export interface AnalysisBundle {
   symbol: string; candles: Candle[]; fundamentals?: FundamentalSnapshot | undefined; news: NewsItem[];
-  asOf: string; sources: string[];
+  providerWarnings?: string[] | undefined; asOf: string; sources: string[];
 }
 export interface ScoreComponent { name: string; score: number; weight: number; contribution: number; explanation: string }
 export interface StockOutlook {
