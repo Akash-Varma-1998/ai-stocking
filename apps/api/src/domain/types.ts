@@ -3,24 +3,27 @@ export type ActionType = "STOCK_SPLIT" | "BONUS" | "DIVIDEND" | "RIGHTS" | "OTHE
 export type Direction = "bullish" | "bearish" | "neutral" | "unknown";
 export interface Candle { timestamp: string; open: number; high: number; low: number; close: number; volume: number }
 export interface FundamentalSnapshot {
-  asOf: string; revenueGrowthPct?: number; profitGrowthPct?: number; epsGrowthPct?: number;
-  operatingMarginPct?: number; roePct?: number; rocePct?: number; debtToEquity?: number;
-  interestCoverage?: number; operatingCashFlow?: number; freeCashFlow?: number;
-  promoterHoldingPct?: number; promoterPledgePct?: number; fiiHoldingPct?: number;
-  diiHoldingPct?: number; pe?: number; industryPe?: number; pb?: number; marketCap?: number;
+  asOf: string;
+  revenueGrowthPct?: number | undefined; profitGrowthPct?: number | undefined; epsGrowthPct?: number | undefined;
+  operatingMarginPct?: number | undefined; roePct?: number | undefined; rocePct?: number | undefined;
+  debtToEquity?: number | undefined; interestCoverage?: number | undefined;
+  operatingCashFlow?: number | undefined; freeCashFlow?: number | undefined;
+  promoterHoldingPct?: number | undefined; promoterPledgePct?: number | undefined;
+  fiiHoldingPct?: number | undefined; diiHoldingPct?: number | undefined;
+  pe?: number | undefined; industryPe?: number | undefined; pb?: number | undefined; marketCap?: number | undefined;
 }
 export interface NewsItem {
   title: string; url: string; publisher: string; publishedAt: string;
   sentiment: "positive" | "negative" | "neutral"; impact: "high" | "medium" | "low";
-  reliability: number; summary?: string;
+  reliability: number; summary?: string | undefined;
 }
 export interface CorporateAction {
-  symbol: string; exchange: Exchange; type: ActionType; ratio?: string;
-  announcementDate?: string; exDate: string; recordDate?: string;
+  symbol: string; exchange: Exchange; type: ActionType; ratio?: string | undefined;
+  announcementDate?: string | undefined; exDate: string; recordDate?: string | undefined;
   sourceName: string; sourceUrl: string; observedAt: string;
 }
 export interface AnalysisBundle {
-  symbol: string; candles: Candle[]; fundamentals?: FundamentalSnapshot; news: NewsItem[];
+  symbol: string; candles: Candle[]; fundamentals?: FundamentalSnapshot | undefined; news: NewsItem[];
   asOf: string; sources: string[];
 }
 export interface ScoreComponent { name: string; score: number; weight: number; contribution: number; explanation: string }

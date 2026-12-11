@@ -13,7 +13,7 @@ export async function analyseStock(provider: StockDataProvider, symbol: string, 
   ]);
   const bundle: AnalysisBundle = {
     symbol, candles: [...candles].sort((a,b)=>a.timestamp.localeCompare(b.timestamp)),
-    fundamentals: fundamentals ?? undefined, news,
+    ...(fundamentals ? { fundamentals } : {}), news,
     asOf: now.toISOString(), sources: [provider.name]
   };
   return buildOutlook(bundle, horizon);
