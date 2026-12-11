@@ -1,0 +1,1 @@
+{"name":"ai-stocking","private":true,"version":"0.1.0","packageManager":"pnpm@9.15.0","engines":{"node":">=22"},"scripts":{"dev":"pnpm --filter @ai-stocking/api dev","build":"pnpm --recursive build","test":"pnpm --recursive test","typecheck":"pnpm --recursive typecheck"}}
